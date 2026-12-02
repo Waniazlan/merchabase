@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {add,multiply,decimal} from '../public/assets/decimal.js';
+assert.equal(multiply('0.1','0.2'),'0.02');
+assert.equal(multiply('1.5','10.25'),'15.375');
+assert.equal(add(['15.375','0.20']),'15.575');
+assert.equal(add([]),'0');
+assert.equal(multiply('999999999999999999','10'),'9999999999999999990');
+assert.equal(decimal('0.125',true),'0.125');
+assert.throws(()=>decimal('0',true));
+for (const value of ['-1','1e5','01','', '9'.repeat(39)]) assert.throws(()=>decimal(value));
+console.log('PASS: 12 exact-decimal frontend checks');

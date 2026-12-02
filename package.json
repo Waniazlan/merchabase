@@ -1,0 +1,12 @@
+{
+  "name": "merchabase-ui-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/frontend-unit.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}

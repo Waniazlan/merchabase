@@ -1,0 +1,5 @@
+PASS: eight-table inserts, line update/total, owner FK, protected deletion, PK
+uniqueness, order deletion and rollback.
+
+PL/SQL procedure successfully completed.
+

@@ -1,0 +1,323 @@
+Running 01_create_tables.sql
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+Eight tables created. Continue with 02_create_indexes.sql.
+Running 02_create_indexes.sql
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+Running 03_verify_schema.sql
+PASS: schema counts and constraint status. Inspect definitions below.
+
+PL/SQL procedure successfully completed.
+
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+COLUMN_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+DATA_TYPE															 CHAR_LENGTH C N IDE
+-------------------------------------------------------------------------------------------------------------------------------- ----------- - - ---
+MECHANIC
+STAFFID
+NUMBER																	   0   N NO
+
+MECHANIC
+SPECIALISATION
+VARCHAR2																 150 C Y NO
+
+ORDERS
+ORDERID
+NUMBER																	   0   N YES
+
+ORDERS
+ORDERDATE
+DATE																	   0   Y NO
+
+ORDERS
+SUPPLIERID
+NUMBER																	   0   N NO
+
+ORDERS
+OWNERID
+NUMBER																	   0   N NO
+
+ORDER_ITEM
+ORDERITEMID
+NUMBER																	   0   N YES
+
+ORDER_ITEM
+ORDERID
+NUMBER																	   0   N NO
+
+ORDER_ITEM
+PRODUCTID
+NUMBER																	   0   N NO
+
+ORDER_ITEM
+QUANTITY
+NUMBER																	   0   Y NO
+
+ORDER_ITEM
+UNITPRICE
+NUMBER																	   0   Y NO
+
+OWNER
+STAFFID
+NUMBER																	   0   N NO
+
+OWNER
+OWNERSINCE
+DATE																	   0   Y NO
+
+PRODUCT
+PRODUCTID
+NUMBER																	   0   N YES
+
+PRODUCT
+PRODUCTNAME
+VARCHAR2																 150 C Y NO
+
+PRODUCT
+PRODUCTPRICE
+NUMBER																	   0   Y NO
+
+PRODUCT_SUPPLIER
+PRODUCTSUPPLIERID
+NUMBER																	   0   N YES
+
+PRODUCT_SUPPLIER
+PRODUCTID
+NUMBER																	   0   N NO
+
+PRODUCT_SUPPLIER
+SUPPLIERID
+NUMBER																	   0   N NO
+
+PRODUCT_SUPPLIER
+SUPPLIERCOST
+NUMBER																	   0   Y NO
+
+STAFF
+STAFFID
+NUMBER																	   0   N YES
+
+STAFF
+STAFFNAME
+VARCHAR2																 150 C Y NO
+
+STAFF
+STAFFPHONENUMBER
+VARCHAR2																  30 C Y NO
+
+STAFF
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+COLUMN_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+DATA_TYPE															 CHAR_LENGTH C N IDE
+-------------------------------------------------------------------------------------------------------------------------------- ----------- - - ---
+SUPERVISORID
+NUMBER																	   0   Y NO
+
+SUPPLIER
+SUPPLIERID
+NUMBER																	   0   N YES
+
+SUPPLIER
+SUPPLIERNAME
+VARCHAR2																 150 C Y NO
+
+SUPPLIER
+SUPPLIERPHONENUMBER
+VARCHAR2																  30 C Y NO
+
+SUPPLIER
+SUPPLIERADDRESS
+VARCHAR2																 500 C Y NO
+
+
+28 rows selected.
+
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+COLUMN_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CONSTRAINT_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+PARENT_TABLE
+--------------------------------------------------------------------------------------------------------------------------------
+PARENT_COLUMN
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DELETE_RU
+---------
+MECHANIC
+STAFFID
+FK_MECHANIC_STAFF
+STAFF
+STAFFID
+NO ACTION
+
+ORDERS
+OWNERID
+FK_ORDERS_OWNER
+OWNER
+STAFFID
+NO ACTION
+
+ORDERS
+SUPPLIERID
+FK_ORDERS_SUPPLIER
+SUPPLIER
+SUPPLIERID
+NO ACTION
+
+ORDER_ITEM
+ORDERID
+FK_OI_ORDER
+ORDERS
+ORDERID
+NO ACTION
+
+ORDER_ITEM
+PRODUCTID
+FK_OI_PRODUCT
+PRODUCT
+PRODUCTID
+NO ACTION
+
+OWNER
+STAFFID
+FK_OWNER_STAFF
+STAFF
+STAFFID
+NO ACTION
+
+PRODUCT_SUPPLIER
+PRODUCTID
+FK_PS_PRODUCT
+PRODUCT
+PRODUCTID
+NO ACTION
+
+PRODUCT_SUPPLIER
+SUPPLIERID
+FK_PS_SUPPLIER
+SUPPLIER
+SUPPLIERID
+NO ACTION
+
+STAFF
+SUPERVISORID
+FK_STAFF_SUPERVISOR
+STAFF
+STAFFID
+NO ACTION
+
+
+9 rows selected.
+
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+INDEX_NAME															 STATUS
+-------------------------------------------------------------------------------------------------------------------------------- --------
+MECHANIC
+PK_MECHANIC															 VALID
+
+ORDERS
+IX_ORDERS_DATE															 VALID
+
+ORDERS
+IX_ORDERS_OWNER 														 VALID
+
+ORDERS
+IX_ORDERS_SUPPLIER														 VALID
+
+ORDERS
+PK_ORDERS															 VALID
+
+ORDER_ITEM
+IX_OI_ORDER															 VALID
+
+ORDER_ITEM
+IX_OI_PRODUCT															 VALID
+
+ORDER_ITEM
+PK_ORDER_ITEM															 VALID
+
+OWNER
+PK_OWNER															 VALID
+
+PRODUCT
+PK_PRODUCT															 VALID
+
+PRODUCT_SUPPLIER
+IX_PS_PRODUCT															 VALID
+
+PRODUCT_SUPPLIER
+IX_PS_SUPPLIER_PRODUCT														 VALID
+
+PRODUCT_SUPPLIER
+PK_PRODUCT_SUPPLIER														 VALID
+
+STAFF
+IX_STAFF_SUPERVISOR														 VALID
+
+STAFF
+PK_STAFF															 VALID
+
+SUPPLIER
+PK_SUPPLIER															 VALID
+
+
+16 rows selected.
+

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+extension="$project_dir/.runtime/oci8-3.4.1/modules/oci8.so"
+if [ -f "$extension" ] && ! php -r 'exit(extension_loaded("oci8") ? 0 : 1);'; then
+    export DYLD_LIBRARY_PATH="$project_dir/.runtime/instantclient${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+    exec php -d "extension=$extension" "$@"
+fi
+exec php "$@"

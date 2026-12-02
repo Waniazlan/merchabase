@@ -1,0 +1,13 @@
+{
+  "name": "merchabase/order-management",
+  "description": "Local PHP and Oracle purchase order API",
+  "type": "project",
+  "require": {
+    "php": "^8.4",
+    "ext-oci8": "*",
+    "ext-mbstring": "*",
+    "ext-json": "*"
+  },
+  "autoload": {"psr-4": {"Merchabase\\": "app/"}},
+  "scripts": {"test": "php tests/unit.php"}
+}
